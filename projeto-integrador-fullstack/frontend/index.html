@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Integrador</title>
+</head>
+<body>
+  <h1>Frontend do Projeto Integrador</h1>
+  <p>Este é o frontend conectado ao backend.</p>
+  <button onclick="getMessage()">Testar API</button>
+  <p id="response"></p>
+
+  <script>
+    async function getMessage() {
+      try {
+        const response = await fetch('http://localhost:3000/api/hello');
+        const data = await response.json();
+        document.getElementById('response').innerText = data.message;
+      } catch (err) {
+        document.getElementById('response').innerText = 'Erro ao conectar ao backend';
+      }
+    }
+  </script>
+</body>
+</html>
